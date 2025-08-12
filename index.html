@@ -1,0 +1,105 @@
+<html>
+  <head>
+    <title></title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+   <div class="container">
+    <h1>Adult and Child BMI Calculator</h1>
+      <p>Calculate BMI for
+    <select id="ageRange">
+      <option value="">Choose Age</option>
+      <option value="">0-5</option>
+      <option value="">6-10</option>
+      <option value="">11-20</option>
+      <option value="">21-24</option>
+      <option value="">25-35</option>
+      <option value="">35-45</option>
+    </select>
+  </p>
+    <p>Weight: 
+     <input type="number" id="weight" placeholder="Enter weight">
+      <select id="weightUnit">
+        <option value="kg">kg</option>
+        <option value="lb">pound</option>
+      </select>
+    </p>
+    <p>Height: 
+      <input type="number" id="height" placeholder="Enter height">
+      <select id="heightUnit">
+        <option value="cm">CM</option>
+        <option value="in">inches</option>
+      </select>
+    </p>
+    <button onclick="calculateBMI()">CALCULATE</button>
+    <P id="result"></P>
+    <form >
+      <table border="1">
+        <tr>
+          <th>BMI</th>
+          <th>STATUS</th>
+        </tr>
+        <tr>
+          <td class="scale"> &lt;18.4 </td>
+          <td>Underweight</td>
+        </tr>
+        <tr>
+          <td class="scale1"> 18.5 - 24.9 </td>
+          <td>Normal</td>
+        </tr>
+        <tr>
+          <td class="scale2"> 25.0 - 39.9 </td>
+          <td>Overweight</td>
+        </tr>
+        <tr>
+          <td class="scale3"> &gt; 40.0 </td>
+          <td>Obese</td>
+        </tr>
+
+      </table>
+    </form>
+  
+   </div>
+  <script>
+    function calculateBMI() {
+      let weight = parseFloat(document.getElementById("weight").value);
+      let height = parseFloat(document.getElementById("height").value);
+      let weightUnit = document.getElementById("weightUnit").value;
+      let heightUnit = document.getElementById("heightUnit").value;
+      let result = document.getElementById("result");
+
+      if (!weight || !height) {
+        result.textContent = "Please enter valid weight and height.";
+        return;
+      }
+
+      // Convert weight to kg if needed
+      if (weightUnit === "lb") {
+        weight = weight * 0.453592; 
+      }
+
+      // Convert height to meters
+      if (heightUnit === "cm") {
+        height = height / 100;
+      } else if (heightUnit === "in") {
+        height = height * 0.0254;
+      }
+
+      let bmi = weight / (height * height);
+      let status = "";
+
+      if (bmi < 18.5) {
+        status = "Underweight";
+      } else if (bmi < 25) {
+        status = "Normal";
+      } else if (bmi < 40) {
+        status = "Overweight";
+      } else {
+        status = "Obese";
+      }
+
+      result.textContent = `Your BMI is ${bmi.toFixed(1)} (${status})`;
+    }
+  </script>
+  </body>
+</html>
